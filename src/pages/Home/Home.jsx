@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import styles from "./Home.module.css";
 import profilePic from "../../assets/bp.png";
-import resumePDF from "../../assets/Brajpal.pdf";
+import resumePDF from "../../assets/BrajpalSingh.pdf";
 
 const ROLES = [
   "Full Stack Developer",
@@ -62,8 +62,7 @@ const Home = () => {
           {/* Status badge */}
           <div className={styles.statusBadge}>
             <span className={styles.statusDot} />
-            Open to Work
-            Full Stack • Frontend • Backend
+            Open to Work Full Stack • Frontend • Backend
           </div>
         </div>
 
