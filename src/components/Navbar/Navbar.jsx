@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from "react";
 import styles from "./Navbar.module.css";
-import resumePDF from "../../assets/BrajpalSingh.pdf";
+import resumePDF from "../../assets/BrajpalSingh_Backend.pdf";
 import logo from "../../assets/logo.png";
 const NAV_ITEMS = [
   { label: "Home", id: "home" },

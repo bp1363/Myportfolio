@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import styles from "./Home.module.css";
 import profilePic from "../../assets/bp.png";
-import resumePDF from "../../assets/BrajpalSingh.pdf";
+import resumePDF from "../../assets/BrajpalSingh_Backend.pdf";
 
 const ROLES = [
   "Full Stack Developer",
