@@ -1,18 +1,18 @@
 {
   "files": {
-    "main.css": "/Myportfolio/static/css/main.5da1b0b7.css",
-    "main.js": "/Myportfolio/static/js/main.4ea99967.js",
+    "main.css": "/Myportfolio/static/css/main.c92a08ac.css",
+    "main.js": "/Myportfolio/static/js/main.d8799cd5.js",
     "static/js/453.26329329.chunk.js": "/Myportfolio/static/js/453.26329329.chunk.js",
     "static/media/bp.png": "/Myportfolio/static/media/bp.46c7910bc53df913586c.png",
     "static/media/logo.png": "/Myportfolio/static/media/logo.653b28c80da848fd3ee4.png",
-    "static/media/Brajpal.pdf": "/Myportfolio/static/media/Brajpal.f69eb550faf687719629.pdf",
+    "static/media/BrajpalSingh_Backend.pdf": "/Myportfolio/static/media/BrajpalSingh_Backend.4e4b168d7dc154a0b7c9.pdf",
     "index.html": "/Myportfolio/index.html",
-    "main.5da1b0b7.css.map": "/Myportfolio/static/css/main.5da1b0b7.css.map",
-    "main.4ea99967.js.map": "/Myportfolio/static/js/main.4ea99967.js.map",
+    "main.c92a08ac.css.map": "/Myportfolio/static/css/main.c92a08ac.css.map",
+    "main.d8799cd5.js.map": "/Myportfolio/static/js/main.d8799cd5.js.map",
     "453.26329329.chunk.js.map": "/Myportfolio/static/js/453.26329329.chunk.js.map"
   },
   "entrypoints": [
-    "static/css/main.5da1b0b7.css",
-    "static/js/main.4ea99967.js"
+    "static/css/main.c92a08ac.css",
+    "static/js/main.d8799cd5.js"
   ]
 }
