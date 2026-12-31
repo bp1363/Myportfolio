@@ -1,7 +1,8 @@
-import React, { useState, useEffect } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import styles from "./Navbar.module.css";
 import resumePDF from "../../assets/BrajpalSingh_Backend.pdf";
 import logo from "../../assets/logo.png";
+
 const NAV_ITEMS = [
   { label: "Home", id: "home" },
   { label: "Experience", id: "experience" },
@@ -10,177 +11,240 @@ const NAV_ITEMS = [
   { label: "Contact", id: "contact" },
 ];
 
-const Navbar = () => {
+export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const [active, setActive] = useState("home");
+  const [active, setActive] = useState(() => {
+    const hash = window.location.hash.replace("#", "");
+    return NAV_ITEMS.some((item) => item.id === hash) ? hash : "home";
+  });
 
-  /* ── Shrink navbar on scroll ── */
+  const activeRef = useRef(active);
+
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 40);
+    activeRef.current = active;
+  }, [active]);
+
+  // Navbar scroll styling
+  useEffect(() => {
+    const onScroll = () => {
+      setScrolled(window.scrollY > 24);
+    };
+
+    onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
+
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  /* ── Close mobile menu on resize to desktop ── */
+  // Reliable active section detection
   useEffect(() => {
-    const onResize = () => {
-      if (window.innerWidth > 768) setIsOpen(false);
-    };
-    window.addEventListener("resize", onResize);
-    return () => window.removeEventListener("resize", onResize);
-  }, []);
+    let ticking = false;
 
-  /* ── Close on Escape ── */
-  useEffect(() => {
-    const onKey = (e) => {
-      if (e.key === "Escape") setIsOpen(false);
-    };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, []);
+    const updateActiveSection = () => {
+      const offset = window.innerHeight * 0.35;
+      let currentSection = NAV_ITEMS[0].id;
 
-  const scrollToSection = (id) => {
-    const element = document.getElementById(id);
+      NAV_ITEMS.forEach(({ id }) => {
+        const section = document.getElementById(id);
 
-    if (element) {
-      const offset = 80;
-      const top =
-        element.getBoundingClientRect().top + window.pageYOffset - offset;
-
-      window.scrollTo({
-        top,
-        behavior: "smooth",
+        if (section && section.getBoundingClientRect().top <= offset) {
+          currentSection = id;
+        }
       });
 
-      setActive(id);
-      setIsOpen(false);
-    }
-  };
+      // Ensure the last section activates at the bottom of the page
+      if (
+        window.innerHeight + window.scrollY >=
+        document.documentElement.scrollHeight - 5
+      ) {
+        currentSection = NAV_ITEMS[NAV_ITEMS.length - 1].id;
+      }
 
+      if (activeRef.current !== currentSection) {
+        activeRef.current = currentSection;
+        setActive(currentSection);
+        window.history.replaceState(
+          null,
+          "",
+          `${window.location.pathname}${window.location.search}#${currentSection}`,
+        );
+      }
+
+      ticking = false;
+    };
+
+    const onScroll = () => {
+      if (!ticking) {
+        window.requestAnimationFrame(updateActiveSection);
+        ticking = true;
+      }
+    };
+
+    const onHashChange = () => {
+      const hash = window.location.hash.replace("#", "");
+      if (NAV_ITEMS.some((item) => item.id === hash)) {
+        activeRef.current = hash;
+        setActive(hash);
+      }
+    };
+
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("hashchange", onHashChange);
+
+    // Check initial position after the browser restores scroll
+    const initialCheck = window.setTimeout(updateActiveSection, 100);
+
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("hashchange", onHashChange);
+      window.clearTimeout(initialCheck);
+    };
+  }, []);
+
+  // Keyboard and responsive menu controls
   useEffect(() => {
-    const sections = document.querySelectorAll("section[id]");
+    const onKey = (event) => {
+      if (event.key === "Escape") setIsOpen(false);
+    };
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            setActive(entry.target.id);
-          }
-        });
-      },
-      {
-        threshold: 0.5,
-      },
+    const onResize = () => {
+      if (window.innerWidth > 800) setIsOpen(false);
+    };
+
+    window.addEventListener("keydown", onKey);
+    window.addEventListener("resize", onResize);
+
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      window.removeEventListener("resize", onResize);
+    };
+  }, []);
+
+  // Smooth section navigation
+  const goTo = (id) => {
+    const section = document.getElementById(id);
+
+    if (!section) return;
+
+    activeRef.current = id;
+    setActive(id);
+    setIsOpen(false);
+
+    window.history.replaceState(
+      null,
+      "",
+      `${window.location.pathname}${window.location.search}#${id}`,
     );
 
-    sections.forEach((section) => observer.observe(section));
+    section.scrollIntoView({
+      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
+        ? "auto"
+        : "smooth",
+      block: "start",
+    });
+  };
 
-    return () => observer.disconnect();
-  }, []);
+  // Prevent background scrolling when mobile menu is open
+  useEffect(() => {
+    document.body.style.overflow = isOpen ? "hidden" : "";
+
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [isOpen]);
 
   return (
     <>
-      <nav
-        className={`${styles.navbar} ${scrolled ? styles.scrolled : ""}`}
-        role="navigation"
-        aria-label="Main navigation"
-      >
-        {/* Logo */}
-        <button
-          className={styles.logo}
-          onClick={() =>
-            window.scrollTo({
-              top: 0,
-              behavior: "smooth",
-            })
-          }
-          aria-label="Go to Home"
-        >
-          <img src={logo} alt="Braj Pal Singh Logo" />
-        </button>
+      <header className={`${styles.header} ${scrolled ? styles.scrolled : ""}`}>
+        <nav className={styles.navbar} aria-label="Main navigation">
+          <button
+            className={styles.brand}
+            onClick={() => goTo("home")}
+            aria-label="Go to home"
+          >
+            <span className={styles.logoWrap}>
+              <img src={logo} alt="" />
+            </span>
+            <span className={styles.brandText}>Braj Pal</span>
+          </button>
 
-        {/* Desktop links */}
-        <ul className={styles.links}>
-          {NAV_ITEMS.map(({ label, id }) => (
-            <li key={id}>
-              <button
-                className={`${styles.navBtn} ${
-                  active === id ? styles.navBtnActive : ""
-                }`}
-                onClick={() => scrollToSection(id)}
-                aria-current={active === id ? "page" : undefined}
-              >
-                {label}
-                <span className={styles.underline} aria-hidden="true" />
-              </button>
-            </li>
-          ))}
-        </ul>
+          <ul className={styles.links}>
+            {NAV_ITEMS.map(({ label, id }) => (
+              <li key={id}>
+                <button
+                  className={`${styles.navLink} ${
+                    active === id ? styles.active : ""
+                  }`}
+                  onClick={() => goTo(id)}
+                  aria-current={active === id ? "location" : undefined}
+                >
+                  {label}
+                </button>
+              </li>
+            ))}
+          </ul>
 
-        {/* Hire me CTA — desktop only */}
-        <a href={resumePDF} download className={styles.hireCta}>
-          Resume
-        </a>
+          <a href={resumePDF} download className={styles.resume}>
+            <span>Download CV</span>
+            <span aria-hidden="true">↗</span>
+          </a>
 
-        {/* Hamburger */}
-        <button
-          className={`${styles.hamburger} ${
-            isOpen ? styles.hamburgerOpen : ""
-          }`}
-          onClick={() => setIsOpen(!isOpen)}
-          aria-label={isOpen ? "Close menu" : "Open menu"}
-          aria-expanded={isOpen}
-          aria-controls="mobile-nav"
-        >
-          <span />
-          <span />
-          <span />
-        </button>
-      </nav>
+          <button
+            className={`${styles.menuToggle} ${isOpen ? styles.menuOpen : ""}`}
+            onClick={() => setIsOpen((value) => !value)}
+            aria-label={isOpen ? "Close menu" : "Open menu"}
+            aria-expanded={isOpen}
+            aria-controls="mobile-navigation"
+          >
+            <span />
+            <span />
+          </button>
+        </nav>
+      </header>
 
-      {/* Mobile drawer */}
       <div
-        id="mobile-nav"
-        className={`${styles.mobileNav} ${isOpen ? styles.mobileNavOpen : ""}`}
+        id="mobile-navigation"
+        className={`${styles.mobilePanel} ${
+          isOpen ? styles.mobilePanelOpen : ""
+        }`}
         aria-hidden={!isOpen}
+        inert={!isOpen}
       >
-        <ul className={styles.mobileLinks}>
-          {NAV_ITEMS.map(({ label, id }) => (
-            <li key={id}>
-              <button
-                className={`${styles.mobileNavBtn} ${
-                  active === id ? styles.mobileNavBtnActive : ""
-                }`}
-                onClick={() => scrollToSection(id)}
-                tabIndex={isOpen ? 0 : -1}
-              >
-                {label}
-              </button>
-            </li>
-          ))}
-        </ul>
+        {NAV_ITEMS.map(({ label, id }, index) => (
+          <button
+            key={id}
+            className={`${styles.mobileLink} ${
+              active === id ? styles.active : ""
+            }`}
+            style={{ "--item-index": index }}
+            onClick={() => goTo(id)}
+            tabIndex={isOpen ? 0 : -1}
+            aria-current={active === id ? "location" : undefined}
+          >
+            <span>0{index + 1}</span>
+            {label}
+            <span aria-hidden="true">↗</span>
+          </button>
+        ))}
 
         <a
           href={resumePDF}
           download
-          className={styles.mobileHireCta}
+          className={styles.mobileResume}
           tabIndex={isOpen ? 0 : -1}
         >
-          Resume
+          Download résumé ↗
         </a>
       </div>
 
-      {/* Backdrop */}
       {isOpen && (
-        <div
+        <button
           className={styles.backdrop}
           onClick={() => setIsOpen(false)}
-          aria-hidden="true"
+          aria-label="Close navigation"
         />
       )}
     </>
   );
-};
-
-export default Navbar;
+}

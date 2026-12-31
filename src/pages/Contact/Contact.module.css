@@ -1,113 +1,25 @@
-@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500&display=swap');
-
-:root {
---navy: #0A0E1A;
---violet: #7C3AED;
---violet2: #9F67FA;
---lavender: #C4B5FD;
---text: #F0EFFF;
---muted: #8B8FAE;
---border: rgba(124, 58, 237, 0.22);
---glass: rgba(255, 255, 255, 0.04);
-}
-
-.contact {
-background: var(--navy);
-padding: 6rem 2rem 3rem;
-}
-
-.container {
-max-width: 1200px;
-margin: 0 auto;
-}
-
-.sectionHeader {
-text-align: center;
-margin-bottom: 4rem;
-}
-
-.badge {
-display: inline-block;
-padding: 0.5rem 1rem;
-border-radius: 999px;
-background: rgba(124, 58, 237, 0.12);
-border: 1px solid var(--border);
-color: var(--lavender);
-font-size: 0.85rem;
-margin-bottom: 1rem;
-}
-
-.sectionHeader h2 {
-font-family: 'Space Grotesk', sans-serif;
-font-size: clamp(2rem, 4vw, 3rem);
-color: var(--text);
-margin-bottom: 1rem;
-}
-
-.sectionHeader p {
-max-width: 700px;
-margin: 0 auto;
-color: var(--muted);
-line-height: 1.8;
-}
-
-.contactGrid {
-display: grid;
-grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-gap: 1.5rem;
-}
-
-.contactCard {
-background: var(--glass);
-border: 1px solid var(--border);
-border-radius: 18px;
-padding: 2rem;
-text-decoration: none;
-color: var(--text);
-text-align: center;
-transition: all 0.3s ease;
-}
-
-.contactCard:hover {
-transform: translateY(-8px);
-border-color: var(--violet2);
-box-shadow: 0 12px 30px rgba(124, 58, 237, 0.15);
-}
-
-.contactCard svg {
-font-size: 2rem;
-color: var(--lavender);
-margin-bottom: 1rem;
-}
-
-.contactCard h3 {
-margin-bottom: 0.5rem;
-font-family: 'Space Grotesk', sans-serif;
-}
-
-.contactCard span {
-color: var(--muted);
-font-size: 0.95rem;
-}
-
-.footer {
-margin-top: 4rem;
-text-align: center;
-border-top: 1px solid var(--border);
-padding-top: 2rem;
-}
-
-.footer p {
-color: var(--muted);
-font-size: 0.9rem;
-}
-
-@media (max-width: 768px) {
-.contact {
-padding: 5rem 1.5rem 3rem;
-}
-
-.sectionHeader {
-margin-bottom: 3rem;
-}
+.contact { padding: 90px 6.5% 110px; }
+.container { max-width: 1120px; margin: 0 auto; }
+.contactPanel { position: relative; overflow: hidden; padding: clamp(36px,6vw,70px); border: 1px solid rgba(180,154,255,.22); border-radius: 23px; background: linear-gradient(115deg,#1a1b36,#111a2b 75%); }
+.glow { position: absolute; width: 420px; height: 420px; top: -240px; right: -60px; border-radius: 50%; background: rgba(133,96,226,.24); filter: blur(60px); }
+.kicker { position: relative; color: var(--cyan); font-size: .66rem; font-weight: 700; letter-spacing: .2em; }
+.contactPanel h2 { position: relative; margin: 18px 0 15px; font: 700 clamp(2.7rem,6vw,5rem)/1.02 var(--font-display); letter-spacing: -.065em; }
+.contactPanel h2 span { color: var(--purple-bright); }
+.contactPanel p { position: relative; max-width: 580px; margin: 0; color: var(--muted); font-size: .92rem; line-height: 1.85; }
+.emailButton { position: relative; display: inline-flex; align-items: center; gap: 24px; margin-top: 27px; padding: 14px 18px; border-radius: 10px; color: white; background: linear-gradient(110deg,#7958d7,#9a75f6); font-size: .83rem; font-weight: 700; box-shadow: 0 10px 30px rgba(124,88,226,.2); transition: transform .2s; }
+.emailButton:hover { transform: translateY(-3px); }
+.emailButton span { color: #d7faff; }
+.contactGrid { display: grid; grid-template-columns: repeat(2,1fr); gap: 13px; margin-top: 17px; }
+.contactCard { display: flex; align-items: center; gap: 14px; min-width: 0; padding: 19px; border: 1px solid var(--line); border-radius: 13px; background: rgba(17,23,39,.66); transition: .25s; }
+.contactCard:hover { border-color: rgba(180,154,255,.4); transform: translateY(-3px); background: rgba(25,30,50,.8); }
+.icon { flex: 0 0 41px; width: 41px; height: 41px; display: grid; place-items: center; border-radius: 11px; color: var(--purple-bright); background: rgba(155,117,255,.12); font-size: 1.05rem; }
+.contactText { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.contactText strong { font: 600 .88rem var(--font-display); }
+.contactText small { overflow-wrap: anywhere; color: #d0c8e9; font-size: .76rem; }
+.contactText i { color: #7f89a1; font-size: .65rem; font-style: normal; }
+.arrow { margin-left: auto; align-self: flex-start; color: #8f80bd; }
+@media (max-width: 620px) {
+  .contact { padding: 75px 6% 85px; }
+  .contactGrid { grid-template-columns: 1fr; }
+  .contactCard { padding: 16px; }
 }
